@@ -1,10 +1,11 @@
 import {StyleSheet, TextInput} from "react-native";
 import colors from "../design/colors";
 
-export default function Search() {
+export default function Search({query, setQuery}) {
+
     return(
         <>
-            <TextInput style={styles.input} placeholder={"Busque por tarefas"}/>
+            <TextInput style={styles.input} placeholder={"Busque por tarefas"} value={query} onChangeText={setQuery} />
         </>
     )
 }

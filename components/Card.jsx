@@ -1,21 +1,28 @@
 import {Image, StyleSheet, Text, TouchableOpacity, View} from "react-native";
 import colors from "../design/colors";
 
-export default function Card() {
+export default function Card({ concluido = false, texto = "", fnConcluir = () => false, fnExcluir = () => false, index }) {
+    let styles = stylesAtivo
+
+    if (concluido) {
+        styles = stylesConcluido;
+    }
+
     return(
         <View style={styles.container}>
-            <TouchableOpacity style={styles.btnCheck}>
-
+            <TouchableOpacity style={styles.btnCheck} onPress={fnConcluir}>
+                {concluido && <Image source={require("../assets/check.png")} style={styles.icon} />}
             </TouchableOpacity>
-            <Text style={styles.texto}>Fazer dever de casa</Text>
-            <TouchableOpacity>
+            <Text style={styles.texto}>{texto}</Text>
+            <TouchableOpacity onPress={fnExcluir}>
                 <Image style={styles.lixo} source={require("../assets/lixo.png")}/>
             </TouchableOpacity>
         </View>
     )
+
 }
 
-const styles = StyleSheet.create({
+const stylesAtivo = StyleSheet.create({
     container: {
         backgroundColor: colors.gray_330,
         borderRadius: 10,
@@ -38,10 +45,48 @@ const styles = StyleSheet.create({
     texto: {
         color: colors.gray_600,
         fontSize: 18,
-        width: "77%"
+        width: "74%"
     },
     lixo: {
         width: 30,
+        resizeMode: "contain",
+    }
+})
+const stylesConcluido = StyleSheet.create({
+    container: {
+        backgroundColor: colors.gray_330,
+        borderRadius: 10,
+        borderWidth: 1,
+        borderColor: colors.gray_200,
+        padding: 10,
+        marginHorizontal: 20,
+        marginVertical: 10,
+        gap: 10,
+        flexDirection: "row",
+        alignItems: "center",
+    },
+    btnCheck: {
+        width: 30,
+        height: 30,
+        borderRadius: 50,
+        borderWidth: 4,
+        borderColor: colors.green_base,
+        alignItems: "center",
+        justifyContent: "center",
+    },
+    texto: {
+        color: colors.gray_600,
+        textDecorationLine: "line-through",
+        fontSize: 18,
+        width: "74%"
+    },
+    lixo: {
+        width: 30,
+        resizeMode: "contain",
+    },
+    icon: {
+        width: 30,
+        height: 30,
         resizeMode: "contain",
     }
 })
